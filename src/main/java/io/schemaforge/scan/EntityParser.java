@@ -35,6 +35,11 @@ public class EntityParser {
     private static final int DEFAULT_VARCHAR_LENGTH = 255;
 
     /**
+     * 枚举未设置 length 时的默认长度（默认按存 name() 设计列类型）
+     */
+    private static final int DEFAULT_ENUM_VARCHAR_LENGTH = 64;
+
+    /**
      * MyBatis-Plus 字段注解的简单类名（按类名识别，不引入依赖）
      */
     private static final String TABLE_FIELD_ANNOTATION_NAME = "TableField";
@@ -142,7 +147,8 @@ public class EntityParser {
     }
 
     /**
-     * 解析最终 SQL 类型：sqlType 优先于一切映射，其余按契约 6.1 默认映射与 precision / scale 规则
+     * 解析最终 SQL 类型：sqlType 优先于一切映射，其余按契约 6.1 默认映射与 precision / scale 规则；
+     * 枚举默认按存 name() 设计为 VARCHAR(64)，length 可覆盖
      */
     private String resolveSqlType(Class<?> entityClass, Field field, AutoColumn autoColumn) {
         if (autoColumn != null && !autoColumn.sqlType().isEmpty()) {
@@ -152,6 +158,11 @@ public class EntityParser {
         if (type == String.class) {
             int length = autoColumn == null || autoColumn.length() <= 0
                     ? DEFAULT_VARCHAR_LENGTH : autoColumn.length();
+            return "VARCHAR(" + length + ")";
+        }
+        if (type.isEnum()) {
+            int length = autoColumn == null || autoColumn.length() <= 0
+                    ? DEFAULT_ENUM_VARCHAR_LENGTH : autoColumn.length();
             return "VARCHAR(" + length + ")";
         }
         if (type == BigDecimal.class || type == Double.class || type == double.class

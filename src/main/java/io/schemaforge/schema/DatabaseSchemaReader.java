@@ -64,9 +64,12 @@ public class DatabaseSchemaReader {
 
     /**
      * 读取当前 schema；老驱动按 JDBC 4.0 实现时 getSchema 会抛 AbstractMethodError（非 SQLException），
-     * 捕获 Throwable 后回退 null（不按 schema 过滤），H2 等完整实现行为不变
+     * 捕获 Throwable 后回退 null（不按 schema 过滤），H2 等完整实现行为不变。
+     *
+     * @param connection 数据库连接
+     * @return 当前 schema；驱动未提供或异常时返回 null
      */
-    private String resolveSchema(Connection connection) {
+    public String resolveSchema(Connection connection) {
         try {
             return connection.getSchema();
         } catch (Throwable e) {

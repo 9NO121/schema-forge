@@ -45,16 +45,34 @@ public class DdlAction {
     private final String logText;
 
     /**
-     * 构造 DDL 动作
+     * 所属表名（大写下划线），用于脚本导出按表分段注释；无归属时为 null
+     */
+    private final String tableName;
+
+    /**
+     * 构造 DDL 动作（无归属表信息）。
      *
      * @param kind    动作类别
      * @param sql     完整 SQL
      * @param logText 日志文本
      */
     public DdlAction(Kind kind, String sql, String logText) {
+        this(kind, sql, logText, null);
+    }
+
+    /**
+     * 构造 DDL 动作。
+     *
+     * @param kind      动作类别
+     * @param sql       完整 SQL
+     * @param logText   日志文本
+     * @param tableName 所属表名（大写下划线），可为 null
+     */
+    public DdlAction(Kind kind, String sql, String logText, String tableName) {
         this.kind = kind;
         this.sql = sql;
         this.logText = logText;
+        this.tableName = tableName;
     }
 
     public Kind getKind() {
@@ -67,5 +85,9 @@ public class DdlAction {
 
     public String getLogText() {
         return logText;
+    }
+
+    public String getTableName() {
+        return tableName;
     }
 }

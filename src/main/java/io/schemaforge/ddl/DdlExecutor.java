@@ -100,9 +100,6 @@ public class DdlExecutor {
      * 计数明细文案：（建表 a、加列 b、建索引 c、注释 d）
      */
     private String formatCounts(Map<DdlAction.Kind, Integer> counts) {
-        return "（建表 " + counts.getOrDefault(DdlAction.Kind.CREATE_TABLE, 0)
-                + "、加列 " + counts.getOrDefault(DdlAction.Kind.ADD_COLUMN, 0)
-                + "、建索引 " + counts.getOrDefault(DdlAction.Kind.CREATE_INDEX, 0)
-                + "、注释 " + counts.getOrDefault(DdlAction.Kind.COMMENT, 0) + "）";
+        return DdlCounts.format(counts);
     }
 }

@@ -1,21 +1,55 @@
-# Maven 构建产物
+# ===== Maven / 构建产物 =====
 target/
+*.class
 
-# IDE 与编辑器
+# ===== IDE 与编辑器 =====
 .idea/
 *.iml
+*.ipr
+*.iws
 .vscode/
 .settings/
 .project
 .classpath
+.factorypath
+.apt_generated/
+bin/
+out/
+.sts/
+.metadata/
 
-# 操作系统文件
+# ===== 操作系统 =====
 Thumbs.db
+ehthumbs.db
+Desktop.ini
 .DS_Store
+._*
+$RECYCLE.BIN/
 
-# 临时文件与日志
+# ===== 临时文件 / 日志 / 调试产物 =====
+*.log
 *.tmp
 *.bak
+*.orig
+*.rej
 *.swp
+*.swo
 *~
-*.log
+hs_err_pid*
+replay_pid*
+*.hprof
+
+# ===== Maven 发布 / 版本插件生成物 =====
+release.properties
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+dependency-reduced-pom.xml
+
+# ===== 本地运行产物（README §7.1 示例导出目录） =====
+sql-export/
+
+# ===== 本地测试与验证证据（不提交） =====
+src/test/
+*.txt

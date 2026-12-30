@@ -33,7 +33,7 @@ public @interface AutoColumn {
     boolean nullable() default true;
 
     /**
-     * 字符串长度，默认 0（未设置，String 用默认 255）；仅 String 生效，生成 VARCHAR(length)
+     * 字符串 / 枚举长度，默认 0（未设置，String 用默认 255、枚举用默认 64）；仅 String 与枚举生效，生成 VARCHAR(length)
      */
     int length() default 0;
 

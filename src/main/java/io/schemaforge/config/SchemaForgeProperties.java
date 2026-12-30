@@ -39,6 +39,11 @@ public class SchemaForgeProperties {
      */
     private String datasourceBeanName = "";
 
+    /**
+     * 脚本导出目录；非空开启导出模式：差分 DDL 只写入该目录下的 .sql 文件，不执行，应用照常启动；空（默认）= 关闭
+     */
+    private String scriptExport = "";
+
     public boolean isEnabled() {
         return enabled;
     }
@@ -77,5 +82,13 @@ public class SchemaForgeProperties {
 
     public void setDatasourceBeanName(String datasourceBeanName) {
         this.datasourceBeanName = datasourceBeanName;
+    }
+
+    public String getScriptExport() {
+        return scriptExport;
+    }
+
+    public void setScriptExport(String scriptExport) {
+        this.scriptExport = scriptExport;
     }
 }

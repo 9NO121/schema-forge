@@ -34,7 +34,7 @@ public class SchemaDiffer {
         if (newTable) {
             String sql = DdlGenerator.createTable(definition);
             actions.add(new DdlAction(DdlAction.Kind.CREATE_TABLE, sql,
-                    "表 " + definition.getName() + " 不存在 -> " + sql));
+                    "表 " + definition.getName() + " 不存在 -> " + sql, definition.getName()));
         } else {
             appendMissingColumns(definition, existing, actions);
         }
@@ -50,7 +50,7 @@ public class SchemaDiffer {
         for (ColumnDefinition column : DdlGenerator.sortedColumns(definition.getColumns())) {
             if (!existing.getColumnNames().contains(column.getName())) {
                 String sql = DdlGenerator.addColumn(definition.getName(), column);
-                actions.add(new DdlAction(DdlAction.Kind.ADD_COLUMN, sql, sql));
+                actions.add(new DdlAction(DdlAction.Kind.ADD_COLUMN, sql, sql, definition.getName()));
             }
         }
     }
@@ -69,7 +69,7 @@ public class SchemaDiffer {
                 continue;
             }
             String sql = DdlGenerator.createIndex(definition.getName(), index);
-            actions.add(new DdlAction(DdlAction.Kind.CREATE_INDEX, sql, sql));
+            actions.add(new DdlAction(DdlAction.Kind.CREATE_INDEX, sql, sql, definition.getName()));
         }
     }
 
@@ -82,7 +82,7 @@ public class SchemaDiffer {
         if (!definition.getComment().isEmpty()
                 && (newTable || !Objects.equals(definition.getComment(), existing.getTableComment()))) {
             String sql = DdlGenerator.tableComment(definition.getName(), definition.getComment());
-            actions.add(new DdlAction(DdlAction.Kind.COMMENT, sql, sql));
+            actions.add(new DdlAction(DdlAction.Kind.COMMENT, sql, sql, definition.getName()));
         }
         for (ColumnDefinition column : DdlGenerator.sortedColumns(definition.getColumns())) {
             if (column.getComment().isEmpty()) {
@@ -92,7 +92,7 @@ public class SchemaDiffer {
             String existingComment = newTable ? null : existing.getColumnComments().get(column.getName());
             if (newColumn || !Objects.equals(column.getComment(), existingComment)) {
                 String sql = DdlGenerator.columnComment(definition.getName(), column.getName(), column.getComment());
-                actions.add(new DdlAction(DdlAction.Kind.COMMENT, sql, sql));
+                actions.add(new DdlAction(DdlAction.Kind.COMMENT, sql, sql, definition.getName()));
             }
         }
     }
