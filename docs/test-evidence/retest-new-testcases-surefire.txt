@@ -1,0 +1,6 @@
+<testcase classname="io.schemaforge.it.SchemaForgeH2IntegrationTest" name="testUnderscoreWildcardDoesNotFakeTableExistence" time="0.005"/
+<testcase classname="io.schemaforge.it.SchemaForgeH2IntegrationTest" name="testSameLengthVariantColumnsNotMerged" time="0.015"/
+<testcase classname="io.schemaforge.scan.EntityParserTest" name="testUpperUnderscoreColumnsWithDigitsUnchanged" time="0"/
+<testcase classname="io.schemaforge.validate.DefinitionValidatorTest" name="testIndexOnDigitColumnsValidates" time="0"/
+<testcase classname="io.schemaforge.schema.DatabaseSchemaReaderTest" name="testGetSchemaAbstractMethodErrorFallsBackToNull" time="0.009"/
+<testcase classname="io.schemaforge.autoconfigure.DataSourceResolverTest" name="testNamedBeanWrongTypeWrapped" time="0.011"/

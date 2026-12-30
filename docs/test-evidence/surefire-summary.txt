@@ -1,0 +1,9 @@
+io.schemaforge.autoconfigure.DataSourceResolverTest: Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.13 sec
+io.schemaforge.autoconfigure.SchemaForgeAutoConfigurationTest: Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.23 sec
+io.schemaforge.ddl.DdlExecutorTest: Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.134 sec
+io.schemaforge.ddl.DdlGeneratorTest: Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0 sec
+io.schemaforge.diff.SchemaDifferTest: Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.001 sec
+io.schemaforge.it.SchemaForgeH2IntegrationTest: Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.149 sec
+io.schemaforge.scan.EntityParserTest: Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.005 sec
+io.schemaforge.util.NamingUtilsTest: Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.001 sec
+io.schemaforge.validate.DefinitionValidatorTest: Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 sec
