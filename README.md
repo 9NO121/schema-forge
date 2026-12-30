@@ -14,6 +14,7 @@
 ![H2测试 94/94](https://img.shields.io/badge/H2%E6%B5%8B%E8%AF%95-94%2F94-brightgreen?style=flat-square)
 ![版本 1.1.0 软件侧验收通过](https://img.shields.io/badge/%E7%89%88%E6%9C%AC-1.1.0%20%E8%BD%AF%E4%BB%B6%E4%BE%A7%E9%AA%8C%E6%94%B6%E9%80%9A%E8%BF%87-blue?style=flat-square)
 ![真OSCAR实库验证 未完成](https://img.shields.io/badge/%E7%9C%9FOSCAR%E5%AE%9E%E5%BA%93%E9%AA%8C%E8%AF%81-%E6%9C%AA%E5%AE%8C%E6%88%90-orange?style=flat-square)
+![许可证 Apache-2.0](https://img.shields.io/badge/%E8%AE%B8%E5%8F%AF%E8%AF%81-Apache--2.0-blue?style=flat-square)
 
 [🚀 快速开始](#-4-快速开始) · [✨ 特性总览](#-特性总览) · [📜 行为规则](#-9-行为与限制行为规则唯一权威口径) · [🔧 配置](#-7-配置) · [❓ 常见问题](#-10-常见问题)
 
@@ -90,6 +91,7 @@ JDBC 读库中现状 ─┘
 9. [📜 行为与限制（行为规则唯一权威口径）](#-9-行为与限制行为规则唯一权威口径) —— 规则 1～10
 10. [❓ 常见问题](#-10-常见问题) —— 排查与场景问答
 - [📎 附录 A：完整注解示例](#-附录-a完整注解示例) —— 覆盖默认值 / sqlType / 单列索引 / 排除字段
+- [📄 许可证](#-许可证) —— Apache-2.0，可自由使用与商用集成
 - [📮 联系与支持](#-联系与支持) —— 邮箱与微信赞赏
 
 ---
@@ -568,6 +570,12 @@ public class FundsWorkHours {
 ```
 
 注意：本示例按**新建表**场景书写。对非空表新增无默认值的 NOT NULL 列有失败风险（见 6.3）。
+
+---
+
+## 📄 许可证
+
+本项目基于 [Apache License 2.0](LICENSE) 开源（Copyright 2026 wuzijian）：可自由使用、修改、分发与商用集成（含闭源项目），需保留版权与许可声明；含明确的专利授权条款。完整文本见仓库根目录 [LICENSE](LICENSE)。
 
 ---
 
